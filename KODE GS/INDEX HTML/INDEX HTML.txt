@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Diklat Security - PT. Nury Jaya Perkasa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-card, #printable-card * { visibility: visible; }
+      #printable-card {
+        position: fixed; left: 0; top: 0; width: 100%;
+        box-shadow: none !important; border: 2px solid #0f172a !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION / HEADER -->
+  <header class="bg-gradient-to-r from-slate-900 via-[#0f2240] to-slate-900 text-white shadow-lg border-b-2 border-amber-500">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo Resmi PT. Nury Jaya Perkasa -->
+        <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-md shrink-0 overflow-hidden p-0.5 ring-2 ring-amber-400">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="topArc" d="M 30,105 A 70,70 0 1,1 170,105" />
+              <path id="botArc" d="M 24,108 A 76,76 0 0,0 176,108" />
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="#0B5FA5" stroke="#FACC15" stroke-width="6"/>
+            <circle cx="100" cy="100" r="56" fill="#0B5FA5" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="6,4"/>
+            <text fill="#A21CAF" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="22" letter-spacing="2">
+              <textPath href="#topArc" startOffset="50%" text-anchor="middle">NURY JAYA</textPath>
+            </text>
+            <text fill="#A21CAF" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="21" letter-spacing="2">
+              <textPath href="#botArc" startOffset="50%" text-anchor="middle">PERKASA</textPath>
+            </text>
+            <g transform="translate(24, 100)">
+              <circle cx="0" cy="0" r="9" fill="#FFFFFF"/>
+              <line x1="-6" y1="6" x2="6" y2="-6" stroke="#0B5FA5" stroke-width="3"/>
+            </g>
+            <g transform="translate(176, 100)">
+              <circle cx="0" cy="0" r="9" fill="#FFFFFF"/>
+              <line x1="-6" y1="6" x2="6" y2="-6" stroke="#0B5FA5" stroke-width="3"/>
+            </g>
+            <g transform="translate(100, 104)">
+              <path d="M -18,45 L -16,12 C -16,-6 -12,-24 -4,-30 C 4,-34 14,-28 18,-18 C 22,-6 22,18 18,45 Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+              <path d="M -6,-2 C 4,-4 12,4 12,18 C 12,30 4,36 -4,34 C -10,32 -12,14 -6,-2 Z" fill="#FFFFFF"/>
+              <path d="M -10,-6 C -22,-4 -28,14 -32,42 L -16,42 L -12,14 Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+              <path d="M -26,24 L -32,44 L -24,44 L -20,26 Z" fill="#475569"/>
+              <path d="M -20,24 L -25,44 L -18,44 L -15,26 Z" fill="#334155"/>
+              <path d="M -10,-28 C -22,-30 -28,-22 -26,-12 C -20,-14 -14,-14 -10,-16 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
+              <path d="M -25,-13 C -22,-8 -15,-7 -11,-11 L -11,-16 Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="1.5"/>
+              <circle cx="-4" cy="-22" r="2.8" fill="#0F172A"/>
+              <circle cx="-3.2" cy="-22.8" r="0.9" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400 block">PUSDIKLAT SATPAM RESMI</span>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PT. NURY JAYA PERKASA</h1>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-slate-700 w-full sm:w-auto justify-between sm:justify-end">
+        <button onclick="switchTab('daftar')" id="tab-daftar" class="nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-amber-500 text-slate-950 shadow">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Pendaftaran</span>
+        </button>
+        <button onclick="switchTab('lamaran')" id="tab-lamaran" class="nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-700/60">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Lamar Security</span>
+          <span id="badge-lamaran" class="bg-slate-700 text-emerald-400 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('peserta')" id="tab-peserta" class="nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-700/60">
+          <i class="fa-solid fa-users-viewfinder"></i>
+          <span>Peserta</span>
+          <span id="badge-total" class="bg-slate-700 text-amber-400 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="switchTab('admin')" id="tab-admin" class="nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-700/60">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Admin</span>
+          <span id="badge-admin-status" class="hidden bg-emerald-500 text-slate-950 text-[10px] font-bold px-1.5 py-0.5 rounded-full">AKTIF</span>
+        </button>
+        <button onclick="switchTab('pembayaran')" id="tab-pembayaran" class="nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-700/60">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Pembayaran</span>
+          <span id="badge-unpaid" class="hidden bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
+      <div id="toast-icon" class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <p id="toast-msg" class="text-xs sm:text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- BANNER PENGINGAT PEMBAYARAN (SELALU TAMPIL JIKA BELUM BAYAR / BELUM LUNAS) -->
+    <div id="unpaid-persistent-banner" class="hidden mb-6 bg-gradient-to-r from-rose-700 via-rose-600 to-amber-600 text-white rounded-2xl p-4 sm:p-5 shadow-lg border-2 border-amber-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0 text-amber-200 text-xl animate-pulse">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <div>
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-slate-950/40 text-amber-200 px-2.5 py-0.5 rounded-full mb-1">
+            Tagihan Pendaftaran Aktif
+          </span>
+          <h3 id="unpaid-banner-title" class="font-extrabold text-sm sm:text-base leading-snug">
+            Anda Memiliki Pendaftaran yang Belum Dibayar!
+          </h3>
+          <p id="unpaid-banner-desc" class="text-xs text-rose-100 mt-0.5">
+            Segera selesaikan pembayaran biaya diklat agar kuota gelombang Anda terkunci.
+          </p>
+        </div>
+      </div>
+      <button type="button" onclick="switchTab('pembayaran')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 shrink-0">
+        <i class="fa-solid fa-credit-card"></i>
+        <span>Bayar Sekarang</span>
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: FORMULIR PENDAFTARAN & DATA DIRI LENGKAP          -->
+    <!-- ========================================================= -->
+    <section id="view-daftar" class="space-y-6">
+      <!-- Banner Info Singkat -->
+      <div class="bg-gradient-to-r from-[#0f2240] to-slate-800 rounded-2xl p-5 sm:p-6 text-white shadow-md border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold mb-2">
+            <i class="fa-solid fa-certificate"></i> Kurikulum Resmi Kepolisian (Perpol No. 4 Tahun 2020)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Formulir Pendaftaran Online Diklat Satpam</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1">Lengkapi seluruh data diri di bawah ini dengan benar untuk penerbitan Ijazah &amp; Kartu Tanda Anggota (KTA) Satpam.</p>
+        </div>
+      </div>
+
+      <!-- Pencarian Data Pendaftaran Menggunakan No. Registrasi -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <div class="flex-1">
+          <label for="lookup-reg-id" class="block text-xs font-bold text-slate-700 mb-1.5">
+            Sudah Mendaftar? Cari Data Anda Menggunakan No. Registrasi
+          </label>
+          <div class="relative">
+            <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="lookup-reg-id" onkeydown="if(event.key==='Enter'){event.preventDefault();findParticipantByRegId();}" placeholder="Contoh: NJP-2026-001" class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:ring-2 focus:ring-amber-500 outline-none">
+          </div>
+        </div>
+        <button type="button" onclick="findParticipantByRegId()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow transition-all flex items-center justify-center gap-2 shrink-0">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Cari No. Reg</span>
+        </button>
+      </div>
+
+      <form id="form-pendaftaran" onsubmit="handleFormSubmit(event)" class="space-y-6">
+        <!-- BAGIAN A: PILIHAN PROGRAM DIKLAT -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#0f2240] text-amber-400 font-bold text-xs flex items-center justify-center">A</span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">Program Pelatihan &amp; Perlengkapan</h3>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="sm:col-span-2 lg:col-span-1">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jenjang Diklat Security <span class="text-rose-500">*</span></label>
+              <select id="program" onchange="updateFeePreview()" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none">
+                <option value="Gada Pratama (Dasar)" data-fee="2500000">Gada Pratama (Dasar) - Rp 2.500.000</option>
+                <option value="Gada Madya (Supervisor)" data-fee="4500000">Gada Madya (Supervisor) - Rp 4.500.000</option>
+                <option value="Penyegaran / Perpanjangan KTA" data-fee="1000000">Penyegaran / Perpanjangan KTA - Rp 1.000.000</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jadwal Gelombang <span class="text-rose-500">*</span></label>
+              <select id="gelombang" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Gelombang I (07 - 20 Des 2026)">Gelombang I (07 - 20 Des 2026)</option>
+                <option value="Gelombang II (11 - 24 Jan 2027)">Gelombang II (11 - 24 Jan 2027)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ukuran Baju PDL <span class="text-rose-500">*</span></label>
+                <select id="ukuran_baju" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L" selected>L</option>
+                  <option value="XL">XL</option>
+                  <option value="XXL">XXL</option>
+                  <option value="XXXL">XXXL</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Sepatu PDL <span class="text-rose-500">*</span></label>
+                <select id="ukuran_sepatu" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                  <option value="37">37</option>
+                  <option value="38">38</option>
+                  <option value="39">39</option>
+                  <option value="40">40</option>
+                  <option value="41" selected>41</option>
+                  <option value="42">42</option>
+                  <option value="43">43</option>
+                  <option value="44">44</option>
+                  <option value="45">45</option>
+                  <option value="46">46</option>
+                  <option value="47">47</option>
+                  <option value="48">48</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN B: DATA IDENTITAS DIRI & POSTUR FISIK -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#0f2240] text-amber-400 font-bold text-xs flex items-center justify-center">B</span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">Data Identitas Pribadi &amp; Postur Fisik</h3>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">NIK (Sesuai KTP - 16 Digit) <span class="text-rose-500">*</span></label>
+              <input type="text" id="nik" maxlength="16" pattern="\d{16}" placeholder="Contoh: 3215012005980001" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap (Sesuai KTP &amp; Ijazah) <span class="text-rose-500">*</span></label>
+              <input type="text" id="nama" placeholder="Masukkan nama lengkap tanpa singkatan" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tempat Lahir <span class="text-rose-500">*</span></label>
+              <input type="text" id="tempat_lahir" placeholder="Contoh: Karawang" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tanggal Lahir <span class="text-rose-500">*</span></label>
+              <input type="date" id="tanggal_lahir" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jenis Kelamin <span class="text-rose-500">*</span></label>
+              <select id="jenis_kelamin" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Agama <span class="text-rose-500">*</span></label>
+              <select id="agama" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Islam">Islam</option>
+                <option value="Kristen Protestan">Kristen Protestan</option>
+                <option value="Katolik">Katolik</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Buddha">Buddha</option>
+                <option value="Konghucu">Konghucu</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status Perkawinan <span class="text-rose-500">*</span></label>
+              <select id="status_nikah" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Belum Kawin">Belum Kawin</option>
+                <option value="Kawin">Kawin</option>
+                <option value="Cerai Hidup / Mati">Cerai Hidup / Mati</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pendidikan Terakhir <span class="text-rose-500">*</span></label>
+              <select id="pendidikan" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="SMA / SMK / Sederajat">SMA / SMK / Sederajat</option>
+                <option value="Diploma (D3)">Diploma (D3)</option>
+                <option value="Sarjana (S1)">Sarjana (S1)</option>
+                <option value="SMP / Sederajat">SMP / Sederajat</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tinggi Badan (cm) <span class="text-rose-500">*</span></label>
+              <input type="number" id="tinggi_badan" min="150" max="210" placeholder="Min. 160 cm" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Berat Badan (kg) <span class="text-rose-500">*</span></label>
+              <input type="number" id="berat_badan" min="40" max="150" placeholder="Contoh: 65" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Golongan Darah <span class="text-rose-500">*</span></label>
+              <select id="gol_darah" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="" disabled selected>-- Pilih Golongan Darah --</option>
+                <option value="O">O</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="AB">AB</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN C: ALAMAT, KONTAK & KELENGKAPAN BERKAS -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#0f2240] text-amber-400 font-bold text-xs flex items-center justify-center">C</span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">Alamat Domisili, Kontak &amp; Berkas Persyaratan</h3>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. WhatsApp / HP Aktif <span class="text-rose-500">*</span></label>
+              <input type="tel" id="no_hp" placeholder="Contoh: 081234567890" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Email</label>
+              <input type="email" id="email" placeholder="nama@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kontak Darurat (Nama &amp; No. HP Keluarga) <span class="text-rose-500">*</span></label>
+              <input type="text" id="kontak_darurat" placeholder="Contoh: Siti (Istri) - 085711223344" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Lengkap Sesuai KTP (Kampung/Jalan, RT/RW, Desa/Kelurahan, Kecamatan, Kab/Kota) <span class="text-rose-500">*</span></label>
+              <textarea id="alamat" rows="2" placeholder="Masukkan alamat lengkap tempat tinggal..." required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <span class="block text-xs font-bold text-slate-700 mb-2.5">Checklist Kelengkapan Berkas Fisik (Diserahkan saat Registrasi Ulang):</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="berkas" value="Fotokopi KTP & KK" checked class="w-4 h-4 accent-[#0f2240] rounded">
+                  <span>Fotokopi KTP &amp; Kartu Keluarga (2 Lbr)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="berkas" value="Fotokopi Ijazah Terakhir" checked class="w-4 h-4 accent-[#0f2240] rounded">
+                  <span>Fotokopi Ijazah Terakhir Legalisir</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="berkas" value="SKCK Kepolisian" checked class="w-4 h-4 accent-[#0f2240] rounded">
+                  <span>SKCK Asli Kepolisian (Masih Berlaku)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="berkas" value="Surat Keterangan Sehat" checked class="w-4 h-4 accent-[#0f2240] rounded">
+                  <span>Surat Keterangan Sehat &amp; Bebas Narkoba</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="berkas" value="Pas Foto Background Merah" checked class="w-4 h-4 accent-[#0f2240] rounded">
+                  <span>Pas Foto Latar Merah (4x6 &amp; 3x4)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" name="berkas" value="Surat Rekomendasi Perusahaan" class="w-4 h-4 accent-[#0f2240] rounded">
+                  <span>Surat Rekomendasi Perusahaan (Jika Utusan)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBMIT BAR -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-slate-500 block">Estimasi Biaya Pendidikan &amp; Perlengkapan Seragam:</span>
+            <span id="fee-preview" class="text-xl font-extrabold text-[#0f2240]">Rp 2.500.000</span>
+            <span class="text-xs text-emerald-600 font-medium block">Sudah termasuk Seragam PDL, PDH, Atribut, Modul &amp; Ijazah Polda</span>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0f2240] to-slate-800 hover:from-slate-800 hover:to-[#0f2240] text-amber-400 font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2.5">
+            <span>Daftar &amp; Lanjut Bayar</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1B: FORMULIR LAMARAN PEKERJAAN SECURITY              -->
+    <!-- ========================================================= -->
+    <section id="view-lamaran" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-[#0f2240] via-slate-800 to-emerald-950 rounded-2xl p-5 sm:p-6 text-white shadow-md border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-2">
+            <i class="fa-solid fa-shield-halved"></i> Rekrutmen Personel Satpam PT. Nury Jaya Perkasa
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Formulir Lamaran Pekerjaan Security</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1">Ajukan lamaran penempatan kerja satuan pengamanan (Security) untuk area industri, perkantoran, perbankan, dan kawasan komersial.</p>
+        </div>
+      </div>
+
+      <!-- Bukti Pengajuan Lamaran Pelamar (Jika Sudah Melamar) -->
+      <div id="my-application-card" class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+              <i class="fa-solid fa-file-circle-check"></i>
+            </span>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 block">Bukti Lamaran Kerja Terkirim</span>
+              <h4 id="app-card-nama" class="font-extrabold text-slate-900 text-sm sm:text-base">-</h4>
+            </div>
+          </div>
+          <span id="app-card-id" class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-900 text-amber-400">LAM-2026-001</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs bg-white p-3.5 rounded-xl border border-emerald-200">
+          <div><span class="text-slate-400 block">Posisi Dilamar</span><strong id="app-card-posisi" class="text-slate-800">-</strong></div>
+          <div><span class="text-slate-400 block">Kualifikasi KTA / Ijazah</span><strong id="app-card-kta" class="text-slate-800">-</strong></div>
+          <div><span class="text-slate-400 block">Informasi Tahap Berikutnya</span><strong id="app-card-status" class="text-emerald-700">Selanjutnya akan kami informasikan melalui WhatsApp</strong></div>
+        </div>
+      </div>
+
+      <form id="form-lamaran-security" onsubmit="handleJobApplicationSubmit(event)" class="space-y-6">
+        <!-- BAGIAN 1: POSISI & KUALIFIKASI KEAMANAN -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#0f2240] text-amber-400 font-bold text-xs flex items-center justify-center">1</span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">Posisi Dilamar &amp; Sertifikasi Satpam</h3>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Posisi Security yang Dilamar <span class="text-rose-500">*</span></label>
+              <select id="lamar_posisi" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Anggota">Anggota</option>
+                <option value="Komandan Regu">Komandan Regu</option>
+                <option value="Chief/Koordinator">Chief/Koordinator</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kepemilikan Ijazah &amp; KTA Satpam <span class="text-rose-500">*</span></label>
+              <select id="lamar_kta_status" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Memiliki Ijazah & KTA Gada Pratama (Aktif)">Memiliki Ijazah &amp; KTA Gada Pratama (Aktif)</option>
+                <option value="Memiliki Ijazah & KTA Gada Madya (Aktif)">Memiliki Ijazah &amp; KTA Gada Madya (Aktif)</option>
+                <option value="Memiliki Ijazah Satpam (KTA Mati / Proses Perpanjang)">Memiliki Ijazah Satpam (KTA Mati / Proses Perpanjang)</option>
+                <option value="Non-KTA (Siap Mengikuti Diklat Gada Pratama)">Non-KTA (Siap Mengikuti Diklat Gada Pratama)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. Registrasi KTA / Ijazah (Jika Ada)</label>
+              <input type="text" id="lamar_no_kta" placeholder="Contoh: 10.24.012345 atau -" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pengalaman Kerja Security <span class="text-rose-500">*</span></label>
+              <select id="lamar_pengalaman" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Fresh Graduate / Belum Berpengalaman">Fresh Graduate / Belum Berpengalaman</option>
+                <option value="1 - 2 Tahun Pengalaman Security">1 - 2 Tahun Pengalaman Security</option>
+                <option value="3 - 5 Tahun Pengalaman Security">3 - 5 Tahun Pengalaman Security</option>
+                <option value="Lebih dari 5 Tahun Pengalaman Security">Lebih dari 5 Tahun Pengalaman Security</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Siap di Tempatkan Dimana Saja <span class="text-rose-500">*</span></label>
+              <select id="lamar_penempatan" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Siap">Siap</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN 2: BIODATA PELAMAR -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#0f2240] text-amber-400 font-bold text-xs flex items-center justify-center">2</span>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">Biodata Lengkap Pelamar Kerja</h3>
+          </div>
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">NIK (16 Digit KTP) <span class="text-rose-500">*</span></label>
+              <input type="text" id="lamar_nik" maxlength="16" pattern="\d{16}" placeholder="Contoh: 3215012005980001" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Sesuai KTP <span class="text-rose-500">*</span></label>
+              <input type="text" id="lamar_nama" placeholder="Masukkan nama lengkap pelamar" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tempat Lahir <span class="text-rose-500">*</span></label>
+              <input type="text" id="lamar_tempat_lahir" placeholder="Contoh: Karawang" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tanggal Lahir <span class="text-rose-500">*</span></label>
+              <input type="date" id="lamar_tanggal_lahir" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jenis Kelamin <span class="text-rose-500">*</span></label>
+              <select id="lamar_jenis_kelamin" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pendidikan Terakhir <span class="text-rose-500">*</span></label>
+              <select id="lamar_pendidikan" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="SMA / SMK / Sederajat">SMA / SMK / Sederajat</option>
+                <option value="Diploma (D3)">Diploma (D3)</option>
+                <option value="Sarjana (S1)">Sarjana (S1)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tinggi Badan (cm) <span class="text-rose-500">*</span></label>
+              <input type="number" id="lamar_tinggi" min="155" max="210" placeholder="Contoh: 170" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Berat Badan (kg) <span class="text-rose-500">*</span></label>
+              <input type="number" id="lamar_berat" min="45" max="140" placeholder="Contoh: 65" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. WhatsApp Aktif <span class="text-rose-500">*</span></label>
+              <input type="tel" id="lamar_no_hp" placeholder="Contoh: 081234567890" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Riwayat Kerja / Perusahaan Sebelumnya</label>
+              <input type="text" id="lamar_riwayat_kerja" placeholder="Contoh: PT. ABC Indonesia (Security 2023-2025) atau -" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Lengkap Sesuai KTP <span class="text-rose-500">*</span></label>
+              <textarea id="lamar_alamat" rows="2" placeholder="Masukkan alamat lengkap domisili / sesuai KTP..." required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBMIT BAR LAMARAN -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-slate-800 block">Siap Mengikuti Seleksi Fisik &amp; Wawancara HRD</span>
+            <span class="text-xs text-slate-500 block">Pastikan nomor WhatsApp aktif untuk menerima jadwal panggilan interview dari PT. Nury Jaya Perkasa.</span>
+          </div>
+          <button type="submit" id="btn-submit-lamaran" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2.5 shrink-0">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Kirim Lamaran Security</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Tabel Daftar Pelamar (Khusus Admin Saat Login) -->
+      <div id="admin-applicants-section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-[#0f2240] text-white px-5 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-user-shield text-amber-400"></i>
+            <h3 class="font-bold text-sm sm:text-base">Data Pelamar Pekerjaan Security (Panel Admin)</h3>
+          </div>
+          <span id="admin-applicants-count" class="text-xs bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full font-bold">0 Pelamar</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3 px-4">No. Lamaran &amp; Tgl</th>
+                <th class="py-3 px-4">Nama &amp; NIK</th>
+                <th class="py-3 px-4">Posisi &amp; KTA</th>
+                <th class="py-3 px-4">Postur &amp; Pengalaman</th>
+                <th class="py-3 px-4">Kontak &amp; Pertemuan</th>
+                <th class="py-3 px-4 text-center">Status / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-pelamar" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: PEMBAYARAN & KARTU BUKTI PESERTA                  -->
+    <!-- ========================================================= -->
+    <section id="view-pembayaran" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Kolom Kiri: Form Konfirmasi Pembayaran -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-[#0f2240] text-white px-5 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-credit-card text-amber-400"></i>
+              <h3 class="font-bold text-base">Pembayaran Biaya Diklat</h3>
+            </div>
+            <span class="text-xs bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full font-semibold">PT. Nury Jaya Perkasa</span>
+          </div>
+
+          <div class="p-5 space-y-5">
+            <!-- Pilih Peserta -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label class="block text-xs font-bold text-slate-700">Pilih Nomor Registrasi / Nama Peserta</label>
+                <button id="btn-exit-participant-view" type="button" onclick="exitParticipantView()" class="hidden px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center gap-1.5 transition-all">
+                  <i class="fa-solid fa-right-from-bracket"></i>
+                  <span>Keluar &amp; Kembali ke Pendaftaran</span>
+                </button>
+              </div>
+              <select id="select-peserta-bayar" onchange="loadPaymentDetails()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-slate-50 font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none"></select>
+            </div>
+
+            <!-- Cari Cepat Berdasarkan No. Registrasi -->
+            <div>
+              <label for="payment-lookup-reg-id" class="block text-xs font-bold text-slate-700 mb-1.5">Cari Data Pendaftaran dengan No. Registrasi</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="payment-lookup-reg-id" onkeydown="if(event.key==='Enter'){event.preventDefault();findParticipantByRegId(document.getElementById('payment-lookup-reg-id').value);}" placeholder="Masukkan No. Registrasi (misal: NJP-2026-001)" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono uppercase focus:ring-2 focus:ring-amber-500 outline-none">
+                <button type="button" onclick="findParticipantByRegId(document.getElementById('payment-lookup-reg-id').value)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-amber-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shrink-0">
+                  <i class="fa-solid fa-search"></i>
+                  <span>Cari</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Skema Pembayaran -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Skema Pembayaran</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="border-2 border-slate-200 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/50 rounded-xl p-3.5 cursor-pointer transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-sm text-slate-800">Bayar Lunas (100%)</span>
+                    <input type="radio" name="skema_bayar" value="LUNAS" checked onchange="recalculatePaymentAmount()" class="w-4 h-4 accent-amber-500">
+                  </div>
+                  <p class="text-xs text-slate-500">Langsung lunas seluruh biaya diklat &amp; seragam.</p>
+                </label>
+                <label class="border-2 border-slate-200 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50/50 rounded-xl p-3.5 cursor-pointer transition-all">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-bold text-sm text-slate-800">Uang Muka / DP (50%)</span>
+                    <input type="radio" name="skema_bayar" value="DP" onchange="recalculatePaymentAmount()" class="w-4 h-4 accent-amber-500">
+                  </div>
+                  <p class="text-xs text-slate-500">Booking kuota gelombang, pelunasan H-3 diklat.</p>
+                </label>
+              </div>
+            </div>
+
+            <!-- Metode Transfer / Rekening Resmi (Hanya Bank Mandiri & Bank BNI) -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">Rekening Resmi Perusahaan</label>
+              <div class="space-y-2.5">
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 has-[:checked]:border-[#0f2240] has-[:checked]:bg-slate-50 cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="metode_bayar" value="Transfer Bank Mandiri" checked class="w-4 h-4 accent-[#0f2240]">
+                    <div>
+                      <span class="font-bold text-sm text-slate-800 block">Bank Mandiri</span>
+                      <span class="text-xs text-slate-500">a.n. <strong>PT. NURY JAYA PERKASA</strong></span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <span id="rek-mandiri" class="font-mono font-bold text-xs sm:text-sm text-[#0f2240] block">173-00-0987654-3</span>
+                    <button type="button" onclick="copyCurrentAccount('mandiri')" class="text-[11px] text-amber-600 hover:underline font-semibold"><i class="fa-regular fa-copy"></i> Salin No. Rek</button>
+                  </div>
+                </label>
+
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 has-[:checked]:border-[#0f2240] has-[:checked]:bg-slate-50 cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="metode_bayar" value="Transfer Bank BNI" class="w-4 h-4 accent-[#0f2240]">
+                    <div>
+                      <span class="font-bold text-sm text-slate-800 block">Bank BNI</span>
+                      <span class="text-xs text-slate-500">a.n. <strong>PT. NURY JAYA PERKASA</strong></span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <span id="rek-bni" class="font-mono font-bold text-xs sm:text-sm text-[#0f2240] block">0884-5566-77</span>
+                    <button type="button" onclick="copyCurrentAccount('bni')" class="text-[11px] text-amber-600 hover:underline font-semibold"><i class="fa-regular fa-copy"></i> Salin No. Rek</button>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Ringkasan Nominal Tagihan -->
+            <div class="bg-slate-900 text-white rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-slate-400 block">Nominal yang Harus Ditransfer:</span>
+                <span id="pay-nominal-display" class="text-2xl font-extrabold text-amber-400">Rp 2.500.000</span>
+              </div>
+              <div id="pay-status-badge"></div>
+            </div>
+
+            <!-- Tombol Konfirmasi Pembayaran -->
+            <button id="btn-confirm-pay" type="button" onclick="confirmPayment()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-check"></i>
+              <span id="btn-pay-text">Konfirmasi Pembayaran Sekarang</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Bukti Pendaftaran Peserta -->
+        <div class="lg:col-span-5 space-y-4">
+          <div id="printable-card" class="bg-white rounded-2xl shadow-md border-2 border-[#0f2240] overflow-hidden">
+            <div class="bg-gradient-to-r from-[#0f2240] to-slate-800 text-white p-4 border-b-4 border-amber-500 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5 shrink-0 ring-1 ring-amber-400">
+                  <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="96" fill="#0B5FA5" stroke="#FACC15" stroke-width="6"/>
+                    <circle cx="100" cy="100" r="56" fill="#0B5FA5" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="6,4"/>
+                    <g transform="translate(100, 104)">
+                      <path d="M -18,45 L -16,12 C -16,-6 -12,-24 -4,-30 C 4,-34 14,-28 18,-18 C 22,-6 22,18 18,45 Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+                      <path d="M -6,-2 C 4,-4 12,4 12,18 C 12,30 4,36 -4,34 C -10,32 -12,14 -6,-2 Z" fill="#FFFFFF"/>
+                      <path d="M -10,-6 C -22,-4 -28,14 -32,42 L -16,42 L -12,14 Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+                      <path d="M -10,-28 C -22,-30 -28,-22 -26,-12 C -20,-14 -14,-14 -10,-16 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
+                      <circle cx="-4" cy="-22" r="2.8" fill="#0F172A"/>
+                    </g>
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-amber-400 font-bold block">Kartu Bukti Pendaftaran Diklat</span>
+                  <h4 class="font-extrabold text-sm">PT. NURY JAYA PERKASA</h4>
+                </div>
+              </div>
+              <span id="card-reg-id" class="font-mono text-xs bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-600 text-amber-300 font-bold">NJP-2026-001</span>
+            </div>
+
+            <div class="p-5 space-y-3 text-xs">
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">Nama Peserta</span>
+                <span id="card-nama" class="font-bold text-slate-900 text-right">-</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">NIK</span>
+                <span id="card-nik" class="font-mono font-semibold text-slate-800">-</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">Program Diklat</span>
+                <span id="card-program" class="font-bold text-[#0f2240] text-right">-</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">Gelombang</span>
+                <span id="card-gelombang" class="font-semibold text-slate-800 text-right">-</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">Ukuran PDL / Sepatu</span>
+                <span id="card-ukuran" class="font-semibold text-slate-800">-</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">Total Biaya</span>
+                <span id="card-total-fee" class="font-bold text-slate-800">-</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">Nominal Dibayar</span>
+                <span id="card-paid-fee" class="font-bold text-emerald-600">-</span>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <span class="text-slate-500">Status Pembayaran</span>
+                <span id="card-status-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">BELUM BAYAR</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+              <span>Tunjukkan kartu ini saat daftar ulang</span>
+              <span class="font-semibold text-slate-700">Panitia Diklat NJP</span>
+            </div>
+          </div>
+
+          <button id="btn-print-receipt" type="button" onclick="printReceiptCard()" class="no-print w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition-all">
+            <i class="fa-solid fa-print text-amber-400"></i>
+            <span>Simpan Kwitansi PDF / Cetak</span>
+          </button>
+
+          <button id="btn-back-to-register" type="button" onclick="exitParticipantView()" class="no-print hidden w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Keluar &amp; Kembali ke Tampilan Pendaftaran</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: DAFTAR PESERTA TERDAFTAR                          -->
+    <!-- ========================================================= -->
+    <section id="view-peserta" class="hidden space-y-6">
+      <!-- Statistik Ringkas -->
+      <div id="stats-grid" class="grid grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <span class="text-xs text-slate-500 block">Total Pendaftar</span>
+          <span id="stat-total" class="text-2xl font-extrabold text-[#0f2240]">0</span>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <span class="text-xs text-slate-500 block">Sudah Lunas</span>
+          <span id="stat-lunas" class="text-2xl font-extrabold text-emerald-600">0</span>
+        </div>
+        <div id="stat-card-dp" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <span class="text-xs text-slate-500 block">DP / Belum Bayar</span>
+          <span id="stat-dp" class="text-2xl font-extrabold text-amber-600">0</span>
+        </div>
+        <div id="stat-card-dana" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <span class="text-xs text-slate-500 block">Total Dana Masuk</span>
+          <span id="stat-dana" class="text-lg sm:text-xl font-extrabold text-slate-900">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Filter & Pencarian -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 justify-between">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="search-peserta" oninput="renderParticipantsTable()" placeholder="Cari nama peserta, NIK, atau No. Registrasi..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+        </div>
+        <select id="filter-status" onchange="renderParticipantsTable()" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white font-medium text-slate-700 focus:ring-2 focus:ring-amber-500 outline-none">
+          <option value="ALL">Semua Status Pembayaran</option>
+          <option value="LUNAS">LUNAS</option>
+          <option value="DP 50%">DP 50%</option>
+          <option value="BELUM BAYAR">BELUM BAYAR</option>
+        </select>
+      </div>
+
+      <!-- Tabel Peserta -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4">No. Reg &amp; Tgl</th>
+                <th class="py-3.5 px-4">Nama &amp; NIK</th>
+                <th class="py-3.5 px-4">Program &amp; Gelombang</th>
+                <th class="py-3.5 px-4">Postur &amp; Seragam</th>
+                <th class="py-3.5 px-4">Pembayaran</th>
+                <th class="py-3.5 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-peserta" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: PENGATURAN ADMIN (GELOMBANG, BIAYA, REKENING)     -->
+    <!-- ========================================================= -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#0f2240] to-slate-800 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] text-amber-400 font-bold uppercase tracking-wider block">Panel Kendali Panitia</span>
+            <h3 class="font-extrabold text-base sm:text-lg">Pengaturan Gelombang Diklat &amp; Sistem</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full font-semibold">PT. Nury Jaya Perkasa</span>
+            <button type="button" onclick="logoutAdminPanel()" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 text-xs font-bold flex items-center gap-1.5 transition-all">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Keluar Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="form-admin-settings" onsubmit="saveAdminSettings(event)" class="p-5 space-y-6">
+          <!-- Pengaturan Gelombang -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-700">Daftar Gelombang Diklat Aktif</label>
+              <button type="button" onclick="addWaveRow()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-plus text-amber-600"></i> Tambah Gelombang
+              </button>
+            </div>
+            <div id="admin-waves-container" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Pengaturan Biaya Program -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Biaya Gada Pratama (Rp)</label>
+              <input type="number" id="admin-fee-pratama" min="100000" step="50000" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Biaya Gada Madya (Rp)</label>
+              <input type="number" id="admin-fee-madya" min="100000" step="50000" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Biaya Penyegaran KTA (Rp)</label>
+              <input type="number" id="admin-fee-kta" min="100000" step="50000" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+          </div>
+
+          <!-- Pengaturan Rekening & Layanan Informasi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">No. Rekening Bank Mandiri</label>
+              <input type="text" id="admin-rek-mandiri" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">No. Rekening Bank BNI</label>
+              <input type="text" id="admin-rek-bni" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">No. Layanan Informasi Diklat</label>
+              <input type="text" id="admin-wa-info" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-amber-500 outline-none">
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
+            <span class="text-xs text-slate-500">Perubahan akan langsung diterapkan pada form pendaftaran, pembayaran, dan footer.</span>
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
+              <button type="button" onclick="logoutAdminPanel()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Keluar Panel Admin</span>
+              </button>
+              <button type="submit" id="btn-save-admin" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0f2240] hover:bg-slate-800 text-amber-400 font-bold text-sm shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan Pengaturan Admin</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL LOGIN PASSWORD ADMIN -->
+  <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-[#0f2240] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-shield-halved text-amber-400"></i>
+          <h3 class="font-bold text-sm sm:text-base">Akses Panel Admin</h3>
+        </div>
+        <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="verifyAdminPassword(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Masukkan Password Admin</label>
+          <input type="password" id="input-admin-password" placeholder="Masukkan kata sandi..." required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#0f2240] hover:bg-slate-800 text-amber-400 font-bold text-xs">
+            Masuk Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL DATA DIRI LENGKAP PESERTA -->
+  <div id="modal-detail" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-[#0f2240] text-white px-5 py-4 flex items-center justify-between sticky top-0">
+        <div>
+          <span class="text-[11px] text-amber-400 font-bold uppercase tracking-wider block">Biodata Lengkap Peserta Diklat</span>
+          <h3 id="modal-nama" class="font-extrabold text-base sm:text-lg">-</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 space-y-4 text-xs sm:text-sm"></div>
+      <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex flex-wrap justify-end gap-2">
+        <button id="modal-btn-delete" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
+          <i class="fa-solid fa-trash mr-1"></i> Hapus Peserta Batal
+        </button>
+        <button id="modal-btn-pay" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs">
+          Ke Halaman Pembayaran
+        </button>
+        <button onclick="exitParticipantView()" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs">
+          Keluar ke Pendaftaran
+        </button>
+        <button onclick="closeDetailModal()" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS PESERTA BATAL DIKLAT -->
+  <div id="modal-delete-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-rose-700 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-triangle-exclamation text-amber-300"></i>
+          <h3 class="font-bold text-sm sm:text-base">Konfirmasi Hapus Peserta Batal</h3>
+        </div>
+        <button type="button" onclick="closeDeleteModal()" class="w-8 h-8 rounded-lg bg-rose-800 hover:bg-rose-900 text-rose-100 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <p class="text-slate-600 leading-relaxed">
+          Apakah Anda yakin ingin menghapus data peserta yang batal mengikuti diklat berikut?
+        </p>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-slate-800 space-y-1">
+          <div class="font-bold text-rose-900" id="delete-target-nama">-</div>
+          <div class="text-xs font-mono text-slate-600" id="delete-target-reg">-</div>
+        </div>
+      </div>
+      <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs">
+          Batal
+        </button>
+        <button type="button" id="btn-confirm-delete" onclick="executeDeleteParticipant()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5">
+          <i class="fa-solid fa-trash"></i>
+          <span>Ya, Hapus Data</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS LAMARAN PEKERJAAN SECURITY -->
+  <div id="modal-delete-app-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-rose-700 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-triangle-exclamation text-amber-300"></i>
+          <h3 class="font-bold text-sm sm:text-base">Konfirmasi Hapus Lamaran Kerja</h3>
+        </div>
+        <button type="button" onclick="closeDeleteAppModal()" class="w-8 h-8 rounded-lg bg-rose-800 hover:bg-rose-900 text-rose-100 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <p class="text-slate-600 leading-relaxed">
+          Apakah Anda yakin ingin menghapus data lamaran pekerjaan security berikut dari daftar dan Google Sheet?
+        </p>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-slate-800 space-y-1">
+          <div class="font-bold text-rose-900" id="delete-app-target-nama">-</div>
+          <div class="text-xs font-mono text-slate-600" id="delete-app-target-id">-</div>
+        </div>
+      </div>
+      <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="closeDeleteAppModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs">
+          Batal
+        </button>
+        <button type="button" onclick="executeDeleteJobApplication()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5">
+          <i class="fa-solid fa-trash"></i>
+          <span>Ya, Hapus Lamaran</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ATUR PERTEMUAN INTERVIEW PELAMAR SECURITY -->
+  <div id="modal-interview-schedule" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-[#0f2240] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-calendar-check text-amber-400"></i>
+          <h3 class="font-bold text-sm sm:text-base">Atur Pertemuan Interview</h3>
+        </div>
+        <button type="button" onclick="closeInterviewModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="saveInterviewSchedule(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="font-bold text-slate-900" id="interview-target-nama">-</div>
+          <div class="text-xs font-mono text-slate-500" id="interview-target-id">-</div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal &amp; Jam Pertemuan Interview <span class="text-rose-500">*</span></label>
+          <input type="text" id="input-interview-jadwal" placeholder="Contoh: Senin, 30 Nov 2026 • Pukul 09.00 WIB" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Lokasi / Catatan Pertemuan</label>
+          <input type="text" id="input-interview-lokasi" placeholder="Contoh: Kantor HRD PT. Nury Jaya Perkasa (Bawa KTP & KTA)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Status Seleksi Lamaran</label>
+          <select id="input-interview-status" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+            <option value="TERJADWAL INTERVIEW">TERJADWAL INTERVIEW</option>
+            <option value="MENUNGGU PANGGILAN INTERVIEW">MENUNGGU PANGGILAN INTERVIEW</option>
+            <option value="LULUS INTERVIEW">LULUS INTERVIEW</option>
+            <option value="TIDAK LOLOS">TIDAK LOLOS</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeInterviewModal()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs">
+            Batal
+          </button>
+          <button type="submit" id="btn-save-interview" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-check"></i>
+            <span>Simpan Pertemuan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-4 mt-10 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p>&copy; 2026 <strong class="text-white">PT. Nury Jaya Perkasa</strong> — Badan Usaha Jasa Pengamanan &amp; Diklat Security.</p>
+      <p>Layanan Informasi Diklat: <span id="footer-wa-info" class="text-amber-400 font-semibold">082112733385</span></p>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC (Terhubung dengan Kode.gs via google.script.run) -->
+  <script>
+    let participants = [];
+    let jobApplications = [];
+    let myRegisteredIds = [];
+    let myApplicationId = '';
+    let activePaymentRegId = '';
+    let isAdminUnlocked = false;
+    let isSubmittingForm = false;
+    let isSubmittingApplication = false;
+    const MY_REG_STORAGE_KEY = 'njp_my_registrations_v1';
+    const MY_APP_STORAGE_KEY = 'njp_my_application_v1';
+
+    let appSettings = {
+      waves: [
+        'Gelombang I (07 - 20 Des 2026)',
+        'Gelombang II (11 - 24 Jan 2027)'
+      ],
+      fees: {
+        pratama: 2500000,
+        madya: 4500000,
+        kta: 1000000
+      },
+      rekMandiri: '173-00-0987654-3',
+      rekBni: '0884-5566-77',
+      waInfo: '082112733385',
+      adminPassword: 'Semangat45'
+    };
+
+    const isGAS = typeof google !== 'undefined' && google.script && google.script.run;
+
+    function formatRupiah(angka) {
+      return 'Rp ' + Number(angka || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-msg');
+      if (!toast || !icon || !msg) return;
+
+      msg.textContent = message;
+      icon.className = isSuccess
+        ? 'w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0'
+        : 'w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0';
+      icon.innerHTML = isSuccess
+        ? '<i class="fa-solid fa-circle-check"></i>'
+        : '<i class="fa-solid fa-circle-exclamation"></i>';
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3600);
+    }
+
+    function loadMyRegisteredIds() {
+      try {
+        const raw = localStorage.getItem(MY_REG_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        myRegisteredIds = Array.isArray(parsed) ? parsed.slice(0, 1) : [];
+      } catch (e) {
+        myRegisteredIds = [];
+      }
+    }
+
+    function saveMyRegisteredId(regId) {
+      myRegisteredIds = regId ? [regId] : [];
+      try {
+        if (regId) localStorage.setItem(MY_REG_STORAGE_KEY, JSON.stringify([regId]));
+        else localStorage.removeItem(MY_REG_STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function getVisibleParticipants() {
+      if (isAdminUnlocked) return participants;
+      return participants.filter(p => myRegisteredIds.includes(p.regId));
+    }
+
+    function getPaymentParticipants() {
+      if (isAdminUnlocked) return participants;
+      return participants.filter(p => myRegisteredIds.includes(p.regId));
+    }
+
+    function updateAdminBadge() {
+      const badge = document.getElementById('badge-admin-status');
+      if (!badge) return;
+      if (isAdminUnlocked) badge.classList.remove('hidden');
+      else badge.classList.add('hidden');
+    }
+
+    // Navigasi Antar Tab
+    function switchTab(tabName) {
+      if (tabName === 'admin' && !isAdminUnlocked) {
+        openAdminLoginModal();
+        return;
+      }
+
+      ['daftar', 'lamaran', 'pembayaran', 'peserta', 'admin'].forEach(t => {
+        const viewEl = document.getElementById('view-' + t);
+        if (viewEl) viewEl.classList.add('hidden');
+        const btn = document.getElementById('tab-' + t);
+        if (btn) {
+          btn.className = 'nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-700/60';
+        }
+      });
+      const activeView = document.getElementById('view-' + tabName);
+      if (activeView) activeView.classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + tabName);
+      if (activeBtn) {
+        activeBtn.className = 'nav-btn flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-amber-500 text-slate-950 shadow';
+      }
+
+      updateAdminBadge();
+      if (tabName === 'lamaran') renderJobApplicationsView();
+      if (tabName === 'pembayaran') populatePaymentDropdown();
+      if (tabName === 'peserta') renderParticipantsTable();
+      if (tabName === 'admin') renderAdminForm();
+    }
+
+    // Update Badge Counter di Header & Banner Pengingat Pembayaran
+    function updateBadges() {
+      document.getElementById('badge-total').textContent = participants.length;
+      const badgeLamaran = document.getElementById('badge-lamaran');
+      if (badgeLamaran) badgeLamaran.textContent = jobApplications.length;
+      const paymentList = getPaymentParticipants();
+      const unpaidList = paymentList.filter(p => p.statusBayar !== 'LUNAS');
+      const badgeUnpaid = document.getElementById('badge-unpaid');
+      if (badgeUnpaid) {
+        if (unpaidList.length > 0) {
+          badgeUnpaid.textContent = unpaidList.length;
+          badgeUnpaid.classList.remove('hidden');
+        } else {
+          badgeUnpaid.classList.add('hidden');
+        }
+      }
+
+      const banner = document.getElementById('unpaid-persistent-banner');
+      if (banner) {
+        if (!isAdminUnlocked && unpaidList.length > 0) {
+          const target = unpaidList[0];
+          const sisa = Math.max(0, Number(target.biayaTotal || 0) - Number(target.nominalDibayar || 0));
+          document.getElementById('unpaid-banner-title').textContent =
+            `Tagihan Aktif (${target.regId} - ${target.nama}): ${target.statusBayar}`;
+          document.getElementById('unpaid-banner-desc').textContent =
+            `Sisa tagihan ${formatRupiah(sisa)} untuk program ${target.program}. Selesaikan pembayaran sekarang.`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+    }
+
+    function applySettingsToUI() {
+      const programSelect = document.getElementById('program');
+      if (programSelect) {
+        programSelect.innerHTML = `
+          <option value="Gada Pratama (Dasar)" data-fee="${appSettings.fees.pratama}">Gada Pratama (Dasar) - ${formatRupiah(appSettings.fees.pratama)}</option>
+          <option value="Gada Madya (Supervisor)" data-fee="${appSettings.fees.madya}">Gada Madya (Supervisor) - ${formatRupiah(appSettings.fees.madya)}</option>
+          <option value="Penyegaran / Perpanjangan KTA" data-fee="${appSettings.fees.kta}">Penyegaran / Perpanjangan KTA - ${formatRupiah(appSettings.fees.kta)}</option>
+        `;
+        updateFeePreview();
+      }
+
+      const waveSelect = document.getElementById('gelombang');
+      if (waveSelect && Array.isArray(appSettings.waves)) {
+        waveSelect.innerHTML = appSettings.waves
+          .map(w => `<option value="${w}">${w}</option>`)
+          .join('');
+      }
+
+      const mandiriEl = document.getElementById('rek-mandiri');
+      const bniEl = document.getElementById('rek-bni');
+      const waFooterEl = document.getElementById('footer-wa-info');
+      if (mandiriEl) mandiriEl.textContent = appSettings.rekMandiri;
+      if (bniEl) bniEl.textContent = appSettings.rekBni;
+      if (waFooterEl) waFooterEl.textContent = appSettings.waInfo;
+    }
+
+    function updateFeePreview() {
+      const programSelect = document.getElementById('program');
+      if (!programSelect) return;
+      const selectedOption = programSelect.options[programSelect.selectedIndex];
+      const fee = selectedOption ? Number(selectedOption.getAttribute('data-fee') || 0) : appSettings.fees.pratama;
+      const previewEl = document.getElementById('fee-preview');
+      if (previewEl) previewEl.textContent = formatRupiah(fee);
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      if (isSubmittingForm) return;
+
+      const cleanNik = document.getElementById('nik').value.replace(/\s+/g, '').trim();
+      const cleanNama = document.getElementById('nama').value.trim().toUpperCase();
+      const cleanNoHp = document.getElementById('no_hp').value.replace(/\s+/g, '').trim();
+      const cleanTglLahir = document.getElementById('tanggal_lahir').value;
+
+      const existing = participants.find(p =>
+        String(p.nik || '').replace(/^'+/, '').trim() === cleanNik ||
+        (myRegisteredIds.includes(p.regId) && !isAdminUnlocked) ||
+        (cleanNoHp && String(p.noHp || '').replace(/^'+/, '').trim() === cleanNoHp && String(p.nama || '').trim().toUpperCase() === cleanNama)
+      );
+
+      if (existing) {
+        saveMyRegisteredId(existing.regId);
+        activePaymentRegId = existing.regId;
+        updateBadges();
+        showToast(`Anda sudah terdaftar (${existing.regId}). 1 orang hanya 1 data pendaftaran.`, false);
+        switchTab('pembayaran');
+        return;
+      }
+
+      const programSelect = document.getElementById('program');
+      const selectedOption = programSelect.options[programSelect.selectedIndex];
+      const biayaTotal = Number(selectedOption.getAttribute('data-fee') || appSettings.fees.pratama);
+      const berkasChecked = Array.from(document.querySelectorAll('input[name="berkas"]:checked')).map(cb => cb.value);
+
+      const payload = {
+        nik: cleanNik,
+        nama: cleanNama,
+        tempatLahir: document.getElementById('tempat_lahir').value.trim(),
+        tanggalLahir: cleanTglLahir,
+        jenisKelamin: document.getElementById('jenis_kelamin').value,
+        agama: document.getElementById('agama').value,
+        statusNikah: document.getElementById('status_nikah').value,
+        pendidikan: document.getElementById('pendidikan').value,
+        tinggiBadan: parseInt(document.getElementById('tinggi_badan').value, 10),
+        beratBadan: parseInt(document.getElementById('berat_badan').value, 10),
+        golDarah: document.getElementById('gol_darah').value,
+        noHp: cleanNoHp,
+        email: document.getElementById('email').value.trim(),
+        kontakDarurat: document.getElementById('kontak_darurat').value.trim(),
+        alamat: document.getElementById('alamat').value.trim(),
+        program: programSelect.value,
+        gelombang: document.getElementById('gelombang').value,
+        ukuranBaju: document.getElementById('ukuran_baju').value,
+        ukuranSepatu: document.getElementById('ukuran_sepatu').value,
+        berkas: berkasChecked,
+        biayaTotal: biayaTotal
+      };
+
+      isSubmittingForm = true;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan Data...</span>';
+      }
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            isSubmittingForm = false;
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<span>Daftar &amp; Lanjut Bayar</span> <i class="fa-solid fa-arrow-right"></i>';
+            }
+            if (res && res.success) {
+              participants = res.participants || [];
+              saveMyRegisteredId(res.regId);
+              activePaymentRegId = res.regId;
+              e.target.reset();
+              updateFeePreview();
+              updateBadges();
+              showToast(`Pendaftaran berhasil! No. Registrasi Anda: ${res.regId}`);
+              switchTab('pembayaran');
+            } else {
+              if (res && res.participants) participants = res.participants;
+              if (res && res.regId) {
+                saveMyRegisteredId(res.regId);
+                activePaymentRegId = res.regId;
+              }
+              updateBadges();
+              showToast((res && res.message) || 'Pendaftaran sudah tercatat sebelumnya.', false);
+              if (res && res.regId) switchTab('pembayaran');
+            }
+          })
+          .withFailureHandler((err) => {
+            isSubmittingForm = false;
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<span>Daftar &amp; Lanjut Bayar</span> <i class="fa-solid fa-arrow-right"></i>';
+            }
+            showToast('Gagal menyimpan pendaftaran: ' + err.message, false);
+          })
+          .registerParticipant(payload);
+      } else {
+        const nextNum = String(participants.length + 1).padStart(3, '0');
+        const regId = `NJP-2026-${nextNum}`;
+        const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        participants.unshift({
+          ...payload,
+          regId: regId,
+          tanggalDaftar: today,
+          nominalDibayar: 0,
+          statusBayar: 'BELUM BAYAR',
+          metodeBayar: '-'
+        });
+        saveMyRegisteredId(regId);
+        activePaymentRegId = regId;
+        isSubmittingForm = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Daftar &amp; Lanjut Bayar</span> <i class="fa-solid fa-arrow-right"></i>';
+        }
+        e.target.reset();
+        updateFeePreview();
+        updateBadges();
+        showToast(`Pendaftaran berhasil! No. Registrasi Anda: ${regId}`);
+        switchTab('pembayaran');
+      }
+    }
+
+    function findParticipantByRegId(customInput) {
+      const inputVal = (customInput !== undefined
+        ? customInput
+        : document.getElementById('lookup-reg-id')?.value || ''
+      ).trim().toUpperCase();
+
+      if (!inputVal) {
+        showToast('Masukkan No. Registrasi terlebih dahulu.', false);
+        return;
+      }
+
+      const found = participants.find(p => String(p.regId || '').toUpperCase() === inputVal);
+      if (!found) {
+        showToast(`No. Registrasi "${inputVal}" tidak ditemukan.`, false);
+        return;
+      }
+
+      if (!isAdminUnlocked) {
+        saveMyRegisteredId(found.regId);
+      }
+      activePaymentRegId = found.regId;
+      updateBadges();
+      showToast(`Data ditemukan: ${found.nama} (${found.regId})`);
+      switchTab('pembayaran');
+    }
+
+    function exitParticipantView() {
+      closeDetailModal();
+      if (!isAdminUnlocked) {
+        saveMyRegisteredId('');
+      }
+      activePaymentRegId = '';
+      const lookup1 = document.getElementById('lookup-reg-id');
+      const lookup2 = document.getElementById('payment-lookup-reg-id');
+      if (lookup1) lookup1.value = '';
+      if (lookup2) lookup2.value = '';
+      updateBadges();
+      switchTab('daftar');
+      showToast('Anda telah keluar dari tampilan data peserta.');
+    }
+
+    function populatePaymentDropdown() {
+      const select = document.getElementById('select-peserta-bayar');
+      const exitBtn1 = document.getElementById('btn-exit-participant-view');
+      const exitBtn2 = document.getElementById('btn-back-to-register');
+      if (!select) return;
+
+      const list = getPaymentParticipants();
+      if (list.length === 0) {
+        select.innerHTML = '<option value="">-- Belum ada data pendaftaran aktif di sesi ini --</option>';
+        if (exitBtn1) exitBtn1.classList.add('hidden');
+        if (exitBtn2) exitBtn2.classList.add('hidden');
+        resetReceiptCard();
+        return;
+      }
+
+      select.innerHTML = list
+        .map(p => `<option value="${p.regId}">${p.regId} — ${p.nama} (${p.statusBayar})</option>`)
+        .join('');
+
+      if (activePaymentRegId && list.some(p => p.regId === activePaymentRegId)) {
+        select.value = activePaymentRegId;
+      } else {
+        activePaymentRegId = list[0].regId;
+        select.value = activePaymentRegId;
+      }
+
+      if (!isAdminUnlocked) {
+        if (exitBtn1) exitBtn1.classList.remove('hidden');
+        if (exitBtn2) exitBtn2.classList.remove('hidden');
+      } else {
+        if (exitBtn1) exitBtn1.classList.add('hidden');
+        if (exitBtn2) exitBtn2.classList.add('hidden');
+      }
+
+      loadPaymentDetails();
+    }
+
+    function resetReceiptCard() {
+      document.getElementById('card-reg-id').textContent = '-';
+      document.getElementById('card-nama').textContent = '-';
+      document.getElementById('card-nik').textContent = '-';
+      document.getElementById('card-program').textContent = '-';
+      document.getElementById('card-gelombang').textContent = '-';
+      document.getElementById('card-ukuran').textContent = '-';
+      document.getElementById('card-total-fee').textContent = '-';
+      document.getElementById('card-paid-fee').textContent = '-';
+      const pill = document.getElementById('card-status-pill');
+      pill.textContent = 'BELUM ADA DATA';
+      pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
+      document.getElementById('pay-nominal-display').textContent = 'Rp 0';
+      document.getElementById('pay-status-badge').innerHTML = '';
+    }
+
+    function loadPaymentDetails() {
+      const select = document.getElementById('select-peserta-bayar');
+      if (!select || !select.value) {
+        resetReceiptCard();
+        return;
+      }
+      activePaymentRegId = select.value;
+      const p = participants.find(item => item.regId === activePaymentRegId);
+      if (!p) {
+        resetReceiptCard();
+        return;
+      }
+
+      document.getElementById('card-reg-id').textContent = p.regId;
+      document.getElementById('card-nama').textContent = p.nama;
+      document.getElementById('card-nik').textContent = p.nik;
+      document.getElementById('card-program').textContent = p.program;
+      document.getElementById('card-gelombang').textContent = p.gelombang;
+      document.getElementById('card-ukuran').textContent = `Baju ${p.ukuranBaju} / Sepatu ${p.ukuranSepatu}`;
+      document.getElementById('card-total-fee').textContent = formatRupiah(p.biayaTotal);
+      document.getElementById('card-paid-fee').textContent = formatRupiah(p.nominalDibayar);
+
+      const pill = document.getElementById('card-status-pill');
+      const statusBadge = document.getElementById('pay-status-badge');
+      const btnConfirm = document.getElementById('btn-confirm-pay');
+      const btnPayText = document.getElementById('btn-pay-text');
+
+      if (p.statusBayar === 'LUNAS') {
+        pill.textContent = 'LUNAS';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
+        statusBadge.innerHTML = '<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">LUNAS</span>';
+        btnConfirm.disabled = true;
+        btnConfirm.classList.add('opacity-60', 'cursor-not-allowed');
+        btnPayText.textContent = 'Pembayaran Sudah Lunas';
+      } else if (p.statusBayar === 'DP 50%') {
+        pill.textContent = 'DP 50%';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+        statusBadge.innerHTML = '<span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">DP 50%</span>';
+        btnConfirm.disabled = false;
+        btnConfirm.classList.remove('opacity-60', 'cursor-not-allowed');
+        btnPayText.textContent = 'Konfirmasi Pelunasan Sekarang';
+      } else {
+        pill.textContent = 'BELUM BAYAR';
+        pill.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700';
+        statusBadge.innerHTML = '<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300">BELUM BAYAR</span>';
+        btnConfirm.disabled = false;
+        btnConfirm.classList.remove('opacity-60', 'cursor-not-allowed');
+        btnPayText.textContent = 'Konfirmasi Pembayaran Sekarang';
+      }
+
+      recalculatePaymentAmount();
+    }
+
+    function recalculatePaymentAmount() {
+      const p = participants.find(item => item.regId === activePaymentRegId);
+      if (!p) return;
+      const skema = document.querySelector('input[name="skema_bayar"]:checked')?.value || 'LUNAS';
+      const total = Number(p.biayaTotal || 0);
+      const amount = p.statusBayar === 'LUNAS'
+        ? 0
+        : (skema === 'LUNAS' ? Math.max(0, total - Number(p.nominalDibayar || 0)) : Math.round(total * 0.5));
+      document.getElementById('pay-nominal-display').textContent = formatRupiah(amount);
+    }
+
+    function copyCurrentAccount(bank) {
+      const text = bank === 'mandiri' ? appSettings.rekMandiri : appSettings.rekBni;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Nomor rekening ${bank.toUpperCase()} (${text}) disalin!`);
+      } catch (e) {
+        showToast('Gagal menyalin nomor rekening.', false);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function confirmPayment() {
+      if (!activePaymentRegId) {
+        showToast('Pilih data pendaftaran terlebih dahulu.', false);
+        return;
+      }
+      const skema = document.querySelector('input[name="skema_bayar"]:checked')?.value || 'LUNAS';
+      const metode = document.querySelector('input[name="metode_bayar"]:checked')?.value || 'Transfer Bank Mandiri';
+      const btn = document.getElementById('btn-confirm-pay');
+      btn.disabled = true;
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            if (res && res.success) {
+              participants = res.participants || [];
+              updateBadges();
+              populatePaymentDropdown();
+              renderParticipantsTable();
+              showToast(`Pembayaran berhasil dikonfirmasi (${res.statusBayar})!`);
+            } else {
+              showToast((res && res.message) || 'Gagal mengkonfirmasi pembayaran.', false);
+            }
+          })
+          .withFailureHandler((err) => {
+            btn.disabled = false;
+            showToast('Terjadi kesalahan: ' + err.message, false);
+          })
+          .updatePaymentStatus(activePaymentRegId, skema, metode);
+      } else {
+        const target = participants.find(p => p.regId === activePaymentRegId);
+        if (target) {
+          target.nominalDibayar = skema === 'LUNAS' ? target.biayaTotal : Math.round(target.biayaTotal * 0.5);
+          target.statusBayar = skema === 'LUNAS' ? 'LUNAS' : 'DP 50%';
+          target.metodeBayar = metode;
+        }
+        btn.disabled = false;
+        updateBadges();
+        populatePaymentDropdown();
+        renderParticipantsTable();
+        showToast(`Pembayaran berhasil dikonfirmasi (${target ? target.statusBayar : skema})!`);
+      }
+    }
+
+    function printReceiptCard() {
+      if (!activePaymentRegId) {
+        showToast('Tidak ada data kwitansi aktif untuk disimpan sebagai PDF.', false);
+        return;
+      }
+
+      const p = participants.find(item => item.regId === activePaymentRegId);
+      const safeName = (p && p.nama ? p.nama : 'Peserta').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `Kwitansi_Diklat_${activePaymentRegId}_${safeName}.pdf`;
+      const cardEl = document.getElementById('printable-card');
+      const btn = document.getElementById('btn-print-receipt');
+
+      const originalTitle = document.title;
+      document.title = fileName.replace(/\.pdf$/i, '');
+
+      const fallbackPrint = () => {
+        window.print();
+        setTimeout(() => {
+          document.title = originalTitle;
+        }, 500);
+      };
+
+      if (typeof html2pdf !== 'undefined' && cardEl) {
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-amber-400"></i> <span>Menyiapkan File PDF...</span>';
+        }
+
+        const opt = {
+          margin: [10, 10, 10, 10],
+          filename: fileName,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false },
+          jsPDF: { unit: 'mm', format: 'a5', orientation: 'portrait' }
+        };
+
+        html2pdf()
+          .set(opt)
+          .from(cardEl)
+          .save()
+          .then(() => {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fa-solid fa-print text-amber-400"></i> <span>Simpan Kwitansi PDF / Cetak</span>';
+            }
+            document.title = originalTitle;
+            showToast(`Kwitansi PDF berhasil diunduh: ${fileName}`);
+          })
+          .catch(() => {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fa-solid fa-print text-amber-400"></i> <span>Simpan Kwitansi PDF / Cetak</span>';
+            }
+            fallbackPrint();
+          });
+      } else {
+        fallbackPrint();
+      }
+    }
+
+    function renderParticipantsTable() {
+      const visibleList = getVisibleParticipants();
+      const lunasCount = participants.filter(p => p.statusBayar === 'LUNAS').length;
+      const dpUnpaidCount = participants.filter(p => p.statusBayar !== 'LUNAS').length;
+      const totalDana = participants.reduce((acc, p) => acc + Number(p.nominalDibayar || 0), 0);
+
+      document.getElementById('stat-total').textContent = participants.length;
+      document.getElementById('stat-lunas').textContent = lunasCount;
+
+      const cardDp = document.getElementById('stat-card-dp');
+      const cardDana = document.getElementById('stat-card-dana');
+      const statsGrid = document.getElementById('stats-grid');
+      if (isAdminUnlocked) {
+        cardDp.classList.remove('hidden');
+        cardDana.classList.remove('hidden');
+        statsGrid.className = 'grid grid-cols-2 lg:grid-cols-4 gap-4';
+        document.getElementById('stat-dp').textContent = dpUnpaidCount;
+        document.getElementById('stat-dana').textContent = formatRupiah(totalDana);
+      } else {
+        cardDp.classList.add('hidden');
+        cardDana.classList.add('hidden');
+        statsGrid.className = 'grid grid-cols-2 gap-4';
+      }
+
+      const keyword = (document.getElementById('search-peserta')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('filter-status')?.value || 'ALL';
+
+      const filtered = visibleList.filter(p => {
+        const matchText = !keyword ||
+          String(p.nama || '').toLowerCase().includes(keyword) ||
+          String(p.nik || '').toLowerCase().includes(keyword) ||
+          String(p.regId || '').toLowerCase().includes(keyword);
+        const matchStatus = statusFilter === 'ALL' || p.statusBayar === statusFilter;
+        return matchText && matchStatus;
+      });
+
+      const tbody = document.getElementById('tbody-peserta');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-10 text-center text-slate-400 text-xs sm:text-sm">
+              ${isAdminUnlocked
+                ? 'Tidak ada data peserta yang sesuai dengan pencarian.'
+                : 'Data peserta lain dilindungi privasi. Gunakan No. Registrasi Anda di halaman Pendaftaran/Pembayaran untuk melihat kwitansi Anda.'}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const badgeClass = p.statusBayar === 'LUNAS'
+          ? 'bg-emerald-100 text-emerald-700'
+          : (p.statusBayar === 'DP 50%' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700');
+        return `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3.5 px-4">
+              <span class="font-mono font-bold text-xs text-[#0f2240] block">${p.regId}</span>
+              <span class="text-[11px] text-slate-400">${p.tanggalDaftar}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="font-bold text-slate-900 block">${p.nama}</span>
+              <span class="font-mono text-xs text-slate-500">NIK: ${p.nik}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <span class="font-semibold text-slate-800 block">${p.program}</span>
+              <span class="text-[11px] text-slate-500">${p.gelombang}</span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">
+              <span>${p.tinggiBadan} cm / ${p.beratBadan} kg</span>
+              <span class="block text-[11px] text-slate-400">PDL ${p.ukuranBaju} • Sepatu ${p.ukuranSepatu}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${p.statusBayar}</span>
+              <span class="block text-[11px] text-slate-500 mt-1">${formatRupiah(p.nominalDibayar)} / ${formatRupiah(p.biayaTotal)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              <div class="flex items-center justify-center gap-1.5">
+                <button type="button" onclick="openDetailModal('${p.regId}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                  Detail
+                </button>
+                ${isAdminUnlocked ? `
+                  <button type="button" onclick="openDeleteModal('${p.regId}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold" title="Hapus Peserta">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDetailModal(regId) {
+      const p = participants.find(item => item.regId === regId);
+      if (!p) return;
+      document.getElementById('modal-nama').textContent = `${p.nama} (${p.regId})`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">NIK</span><strong>${p.nik}</strong></div>
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">Tempat, Tgl Lahir</span><strong>${p.tempatLahir}, ${p.tanggalLahir}</strong></div>
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">Jenis Kelamin / Agama</span><strong>${p.jenisKelamin} / ${p.agama}</strong></div>
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">Gol. Darah / Postur</span><strong>${p.golDarah} • ${p.tinggiBadan} cm / ${p.beratBadan} kg</strong></div>
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">No. WhatsApp</span><strong>${p.noHp}</strong></div>
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">Kontak Darurat</span><strong>${p.kontakDarurat}</strong></div>
+          <div class="sm:col-span-2 bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">Alamat Lengkap</span><strong>${p.alamat}</strong></div>
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">Program &amp; Gelombang</span><strong>${p.program} (${p.gelombang})</strong></div>
+          <div class="bg-slate-50 p-3 rounded-xl"><span class="text-slate-400 text-xs block">Status Pembayaran</span><strong>${p.statusBayar} (${formatRupiah(p.nominalDibayar)})</strong></div>
+        </div>
+      `;
+
+      const delBtn = document.getElementById('modal-btn-delete');
+      if (isAdminUnlocked) {
+        delBtn.classList.remove('hidden');
+        delBtn.onclick = () => {
+          closeDetailModal();
+          openDeleteModal(p.regId);
+        };
+      } else {
+        delBtn.classList.add('hidden');
+      }
+
+      document.getElementById('modal-btn-pay').onclick = () => {
+        activePaymentRegId = p.regId;
+        closeDetailModal();
+        switchTab('pembayaran');
+      };
+
+      document.getElementById('modal-detail').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('modal-detail').classList.add('hidden');
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('input-admin-password').value = '';
+      document.getElementById('modal-admin-login').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-admin-password').focus(), 50);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('modal-admin-login').classList.add('hidden');
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('input-admin-password').value;
+      if (inputPass === appSettings.adminPassword) {
+        isAdminUnlocked = true;
+        closeAdminLoginModal();
+        updateBadges();
+        showToast('Berhasil masuk sebagai Admin.');
+        switchTab('admin');
+      } else {
+        showToast('Password admin salah!', false);
+      }
+    }
+
+    function logoutAdminPanel() {
+      isAdminUnlocked = false;
+      updateAdminBadge();
+      updateBadges();
+      renderJobApplicationsView();
+      renderParticipantsTable();
+      switchTab('daftar');
+      showToast('Anda telah keluar dari mode Admin.');
+    }
+
+    function renderAdminForm() {
+      const container = document.getElementById('admin-waves-container');
+      if (container) {
+        container.innerHTML = appSettings.waves.map(w => `
+          <div class="flex items-center gap-2 wave-row">
+            <input type="text" value="${w}" required class="admin-wave-input flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+            <button type="button" onclick="this.parentElement.remove()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('admin-fee-pratama').value = appSettings.fees.pratama;
+      document.getElementById('admin-fee-madya').value = appSettings.fees.madya;
+      document.getElementById('admin-fee-kta').value = appSettings.fees.kta;
+      document.getElementById('admin-rek-mandiri').value = appSettings.rekMandiri;
+      document.getElementById('admin-rek-bni').value = appSettings.rekBni;
+      document.getElementById('admin-wa-info').value = appSettings.waInfo;
+    }
+
+    function addWaveRow() {
+      const container = document.getElementById('admin-waves-container');
+      if (!container) return;
+      const div = document.createElement('div');
+      div.className = 'flex items-center gap-2 wave-row';
+      div.innerHTML = `
+        <input type="text" placeholder="Gelombang Baru (Tanggal Pelaksanaan)" required class="admin-wave-input flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+        <button type="button" onclick="this.parentElement.remove()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      `;
+      container.appendChild(div);
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      const waves = Array.from(document.querySelectorAll('.admin-wave-input'))
+        .map(inp => inp.value.trim())
+        .filter(Boolean);
+
+      const updated = {
+        ...appSettings,
+        waves: waves.length ? waves : appSettings.waves,
+        fees: {
+          pratama: Number(document.getElementById('admin-fee-pratama').value) || 2500000,
+          madya: Number(document.getElementById('admin-fee-madya').value) || 4500000,
+          kta: Number(document.getElementById('admin-fee-kta').value) || 1000000
+        },
+        rekMandiri: document.getElementById('admin-rek-mandiri').value.trim(),
+        rekBni: document.getElementById('admin-rek-bni').value.trim(),
+        waInfo: document.getElementById('admin-wa-info').value.trim()
+      };
+
+      const btn = document.getElementById('btn-save-admin');
+      btn.disabled = true;
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            btn.disabled = false;
+            if (res && res.settings) appSettings = res.settings;
+            else appSettings = updated;
+            applySettingsToUI();
+            showToast('Pengaturan admin berhasil disimpan ke Spreadsheet!');
+          })
+          .withFailureHandler((err) => {
+            btn.disabled = false;
+            showToast('Gagal menyimpan pengaturan: ' + err.message, false);
+          })
+          .saveSettings(updated);
+      } else {
+        appSettings = updated;
+        btn.disabled = false;
+        applySettingsToUI();
+        showToast('Pengaturan admin berhasil disimpan!');
+      }
+    }
+
+    let pendingDeleteRegId = '';
+    function openDeleteModal(regId) {
+      const p = participants.find(item => item.regId === regId);
+      if (!p) return;
+      pendingDeleteRegId = regId;
+      document.getElementById('delete-target-nama').textContent = p.nama;
+      document.getElementById('delete-target-reg').textContent = `${p.regId} • NIK: ${p.nik}`;
+      document.getElementById('modal-delete-confirm').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteRegId = '';
+      document.getElementById('modal-delete-confirm').classList.add('hidden');
+    }
+
+    function executeDeleteParticipant() {
+      const targetId = pendingDeleteRegId;
+      if (!targetId) return;
+      const targetParticipant = participants.find(p => p.regId === targetId);
+      closeDeleteModal();
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.success) {
+              participants = res.participants || [];
+              if (myRegisteredIds.includes(targetId)) saveMyRegisteredId('');
+              updateBadges();
+              renderParticipantsTable();
+              showToast(`Data peserta ${targetParticipant ? targetParticipant.nama : targetId} berhasil dihapus.`);
+            } else {
+              showToast((res && res.message) || 'Gagal menghapus data peserta.', false);
+            }
+          })
+          .withFailureHandler((err) => {
+            showToast('Gagal menghapus data: ' + err.message, false);
+          })
+          .deleteParticipant(targetId);
+      } else {
+        participants = participants.filter(p => p.regId !== targetId);
+        if (myRegisteredIds.includes(targetId)) saveMyRegisteredId('');
+        updateBadges();
+        renderParticipantsTable();
+        showToast(`Data peserta ${targetParticipant ? targetParticipant.nama : targetId} berhasil dihapus.`);
+      }
+    }
+
+    function loadMyApplicationId() {
+      try {
+        myApplicationId = localStorage.getItem(MY_APP_STORAGE_KEY) || '';
+      } catch (e) {
+        myApplicationId = '';
+      }
+    }
+
+    function saveMyApplicationId(appId) {
+      myApplicationId = appId || '';
+      try {
+        if (myApplicationId) localStorage.setItem(MY_APP_STORAGE_KEY, myApplicationId);
+        else localStorage.removeItem(MY_APP_STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function handleJobApplicationSubmit(e) {
+      e.preventDefault();
+      if (isSubmittingApplication) return;
+
+      const formEl = e.target;
+      const cleanNik = document.getElementById('lamar_nik').value.replace(/\D/g, '').trim();
+      const cleanNama = document.getElementById('lamar_nama').value.trim().toUpperCase();
+
+      if (cleanNik.length !== 16) {
+        showToast('NIK harus terdiri dari 16 digit angka.', false);
+        return;
+      }
+
+      const existingApp = jobApplications.find(a =>
+        String(a.nik || '').replace(/^'+/, '').replace(/\D/g, '').trim() === cleanNik
+      );
+
+      if (existingApp) {
+        saveMyApplicationId(existingApp.appId);
+        renderJobApplicationsView();
+        showToast(`Lamaran dengan NIK tersebut sudah tercatat (${existingApp.appId}).`, false);
+        return;
+      }
+
+      isSubmittingApplication = true;
+      const newApp = {
+        nik: cleanNik,
+        nama: cleanNama,
+        tempatLahir: document.getElementById('lamar_tempat_lahir').value.trim(),
+        tanggalLahir: document.getElementById('lamar_tanggal_lahir').value,
+        jenisKelamin: document.getElementById('lamar_jenis_kelamin').value,
+        pendidikan: document.getElementById('lamar_pendidikan').value,
+        tinggiBadan: parseInt(document.getElementById('lamar_tinggi').value, 10) || 0,
+        beratBadan: parseInt(document.getElementById('lamar_berat').value, 10) || 0,
+        noHp: document.getElementById('lamar_no_hp').value.trim(),
+        posisi: document.getElementById('lamar_posisi').value,
+        ktaStatus: document.getElementById('lamar_kta_status').value,
+        noKta: document.getElementById('lamar_no_kta').value.trim() || '-',
+        pengalaman: document.getElementById('lamar_pengalaman').value,
+        penempatan: document.getElementById('lamar_penempatan').value.trim(),
+        riwayatKerja: document.getElementById('lamar_riwayat_kerja').value.trim() || '-',
+        alamat: document.getElementById('lamar_alamat').value.trim()
+      };
+
+      const btn = document.getElementById('btn-submit-lamaran');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Mengirim ke Google Sheet...</span>';
+
+      let completed = false;
+      const finishLocalApplication = (appId, toastText, isOk = true, syncedToSheet = false) => {
+        if (completed) return;
+        completed = true;
+        clearTimeout(timeoutId);
+
+        const nextNum = String(jobApplications.length + 1).padStart(3, '0');
+        const finalId = appId || `LAM-2026-${nextNum}`;
+        const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+
+        if (!jobApplications.some(item => item.appId === finalId)) {
+          jobApplications.unshift({
+            ...newApp,
+            appId: finalId,
+            tanggalLamar: today,
+            statusLamaran: syncedToSheet ? 'MASUK SHEET • MENUNGGU INTERVIEW' : 'MENUNGGU INTERVIEW',
+            tanggalInterview: ''
+          });
+        }
+
+        saveMyApplicationId(finalId);
+        isSubmittingApplication = false;
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Kirim Lamaran Security</span>';
+        formEl.reset();
+        updateBadges();
+        renderJobApplicationsView();
+        showToast(toastText || `Lamaran kerja security terkirim! No. Lamaran: ${finalId}`, isOk);
+      };
+
+      const timeoutId = setTimeout(() => {
+        finishLocalApplication(
+          null,
+          'Belum masuk ke Google Sheet (timeout/koneksi). Pastikan Web App GAS sudah di-deploy versi baru.',
+          false,
+          false
+        );
+      }, 8000);
+
+      if (isGAS) {
+        try {
+          google.script.run
+            .withSuccessHandler((res) => {
+              if (completed) return;
+              completed = true;
+              clearTimeout(timeoutId);
+
+              isSubmittingApplication = false;
+              btn.disabled = false;
+              btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Kirim Lamaran Security</span>';
+
+              if (res && res.success) {
+                if (Array.isArray(res.applications)) {
+                  jobApplications = res.applications;
+                } else {
+                  const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                  jobApplications.unshift({
+                    ...newApp,
+                    appId: res.appId || 'LAM-2026-001',
+                    tanggalLamar: today,
+                    statusLamaran: 'MASUK SHEET • MENUNGGU INTERVIEW'
+                  });
+                }
+                saveMyApplicationId(res.appId);
+                formEl.reset();
+                updateBadges();
+                renderJobApplicationsView();
+                showToast('Masuk ke Sheet (' + (res.sheetName || 'Data_Pelamar_Security') + ')! No: ' + res.appId, true);
+              } else if (res && res.appId) {
+                if (Array.isArray(res.applications)) jobApplications = res.applications;
+                saveMyApplicationId(res.appId);
+                updateBadges();
+                renderJobApplicationsView();
+                showToast(res.message || 'Lamaran sudah tercatat di Google Sheet sebelumnya.', false);
+              } else {
+                finishLocalApplication(
+                  null,
+                  (res && res.message) || 'Data TIDAK masuk ke Sheet! Periksa Deploy Web App Google Apps Script.',
+                  false,
+                  false
+                );
+              }
+            })
+            .withFailureHandler((err) => {
+              finishLocalApplication(
+                null,
+                'Data TIDAK masuk ke Sheet: ' + (err && err.message ? err.message : 'Pastikan Web App GAS sudah di-deploy versi baru.'),
+                false,
+                false
+              );
+            })
+            .submitJobApplication(newApp);
+        } catch (err) {
+          finishLocalApplication(
+            null,
+            'Data TIDAK masuk ke Sheet: ' + err.message,
+            false,
+            false
+          );
+        }
+      } else {
+        finishLocalApplication(null, 'Mode pratinjau lokal: buka melalui URL Web App Google Apps Script agar masuk ke Sheet.', false, false);
+      }
+    }
+
+    let pendingDeleteAppId = '';
+    let pendingInterviewAppId = '';
+
+    function openInterviewModal(appId) {
+      const app = jobApplications.find(item => item.appId === appId);
+      if (!app) return;
+      pendingInterviewAppId = appId;
+      document.getElementById('interview-target-nama').textContent = `${app.nama} (${app.posisi})`;
+      document.getElementById('interview-target-id').textContent = `${app.appId} • WA: ${app.noHp}`;
+
+      const existingSchedule = String(app.tanggalInterview || '').trim();
+      const parts = existingSchedule.split(' — ');
+      document.getElementById('input-interview-jadwal').value = parts[0] || '';
+      document.getElementById('input-interview-lokasi').value = parts.slice(1).join(' — ') || 'Kantor PT. Nury Jaya Perkasa';
+      document.getElementById('input-interview-status').value = app.statusLamaran || 'TERJADWAL INTERVIEW';
+      document.getElementById('modal-interview-schedule').classList.remove('hidden');
+    }
+
+    function closeInterviewModal() {
+      pendingInterviewAppId = '';
+      document.getElementById('modal-interview-schedule').classList.add('hidden');
+    }
+
+    function saveInterviewSchedule(e) {
+      e.preventDefault();
+      const targetId = pendingInterviewAppId;
+      if (!targetId) return;
+
+      const jadwal = document.getElementById('input-interview-jadwal').value.trim();
+      const lokasi = document.getElementById('input-interview-lokasi').value.trim();
+      const statusVal = document.getElementById('input-interview-status').value;
+      const fullSchedule = lokasi ? `${jadwal} — ${lokasi}` : jadwal;
+
+      const btn = document.getElementById('btn-save-interview');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Menyimpan...</span>';
+
+      let completed = false;
+      const finishScheduleSave = (toastMsg, isOk = true, syncedApps = null) => {
+        if (completed) return;
+        completed = true;
+        clearTimeout(timeoutId);
+
+        if (Array.isArray(syncedApps)) {
+          jobApplications = syncedApps;
+        } else {
+          jobApplications = jobApplications.map(item =>
+            item.appId === targetId
+              ? { ...item, tanggalInterview: fullSchedule, statusLamaran: statusVal }
+              : item
+          );
+        }
+
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Simpan Pertemuan</span>';
+        closeInterviewModal();
+        renderJobApplicationsView();
+        showToast(toastMsg, isOk);
+      };
+
+      const timeoutId = setTimeout(() => {
+        finishScheduleSave(
+          `Pertemuan interview untuk ${targetId} tersimpan di tampilan (cek Deploy GAS versi baru jika belum masuk Sheet).`,
+          true,
+          null
+        );
+      }, 7000);
+
+      if (isGAS) {
+        try {
+          google.script.run
+            .withSuccessHandler((res) => {
+              if (completed) return;
+              if (res && res.success) {
+                finishScheduleSave(
+                  `Pertemuan interview untuk ${targetId} tersimpan ke Google Sheet!`,
+                  true,
+                  Array.isArray(res.applications) ? res.applications : null
+                );
+              } else {
+                finishScheduleSave(
+                  (res && res.message) || `Pertemuan interview untuk ${targetId} tersimpan di tampilan.`,
+                  false,
+                  null
+                );
+              }
+            })
+            .withFailureHandler((err) => {
+              finishScheduleSave(
+                `Pertemuan interview untuk ${targetId} tersimpan di tampilan (${err && err.message ? err.message : 'periksa Deploy GAS'}).`,
+                false,
+                null
+              );
+            })
+            .setInterviewSchedule(targetId, fullSchedule, statusVal);
+        } catch (err) {
+          finishScheduleSave(
+            `Pertemuan interview untuk ${targetId} tersimpan di tampilan (${err.message}).`,
+            false,
+            null
+          );
+        }
+      } else {
+        finishScheduleSave(`Pertemuan interview untuk ${targetId} disimpan.`, true, null);
+      }
+    }
+
+    function openDeleteAppModal(appId) {
+      const app = jobApplications.find(item => item.appId === appId);
+      if (!app) return;
+      pendingDeleteAppId = appId;
+      document.getElementById('delete-app-target-nama').textContent = app.nama;
+      document.getElementById('delete-app-target-id').textContent = `${app.appId} • NIK: ${app.nik}`;
+      document.getElementById('modal-delete-app-confirm').classList.remove('hidden');
+    }
+
+    function closeDeleteAppModal() {
+      pendingDeleteAppId = '';
+      document.getElementById('modal-delete-app-confirm').classList.add('hidden');
+    }
+
+    function executeDeleteJobApplication() {
+      const targetId = pendingDeleteAppId;
+      if (!targetId) return;
+      const targetApp = jobApplications.find(a => a.appId === targetId);
+      closeDeleteAppModal();
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (res && res.success) {
+              jobApplications = res.applications || [];
+              if (myApplicationId === targetId) saveMyApplicationId('');
+              updateBadges();
+              renderJobApplicationsView();
+              showToast(`Lamaran ${targetApp ? targetApp.nama : targetId} berhasil dihapus dari Sheet.`);
+            } else {
+              showToast((res && res.message) || 'Gagal menghapus lamaran dari Sheet.', false);
+            }
+          })
+          .withFailureHandler((err) => {
+            showToast('Gagal menghapus lamaran: ' + err.message, false);
+          })
+          .deleteJobApplication(targetId);
+      } else {
+        jobApplications = jobApplications.filter(a => a.appId !== targetId);
+        if (myApplicationId === targetId) saveMyApplicationId('');
+        updateBadges();
+        renderJobApplicationsView();
+        showToast(`Lamaran ${targetApp ? targetApp.nama : targetId} berhasil dihapus.`);
+      }
+    }
+
+    function renderJobApplicationsView() {
+      const myCard = document.getElementById('my-application-card');
+      const myApp = jobApplications.find(a => a.appId === myApplicationId);
+      if (myCard) {
+        if (myApp) {
+          document.getElementById('app-card-id').textContent = myApp.appId;
+          document.getElementById('app-card-nama').textContent = `${myApp.nama} (NIK: ${myApp.nik})`;
+          document.getElementById('app-card-posisi').textContent = myApp.posisi;
+          document.getElementById('app-card-kta').textContent = myApp.ktaStatus;
+          document.getElementById('app-card-status').textContent = 'Selanjutnya akan kami informasikan melalui WhatsApp';
+
+          const scheduleBanner = document.getElementById('app-card-schedule-banner');
+          if (scheduleBanner) {
+            scheduleBanner.remove();
+          }
+
+          myCard.classList.remove('hidden');
+        } else {
+          myCard.classList.add('hidden');
+        }
+      }
+
+      const adminSection = document.getElementById('admin-applicants-section');
+      if (!adminSection) return;
+      if (!isAdminUnlocked) {
+        adminSection.classList.add('hidden');
+        return;
+      }
+
+      adminSection.classList.remove('hidden');
+      document.getElementById('admin-applicants-count').textContent = `${jobApplications.length} Pelamar`;
+      const tbody = document.getElementById('tbody-pelamar');
+      if (jobApplications.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Belum ada data pelamar pekerjaan security.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = jobApplications.map(a => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4">
+            <span class="font-mono font-bold text-xs text-[#0f2240] block">${a.appId}</span>
+            <span class="text-[11px] text-slate-400">${a.tanggalLamar}</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="font-bold text-slate-900 block">${a.nama}</span>
+            <span class="font-mono text-xs text-slate-500">NIK: ${a.nik}</span>
+          </td>
+          <td class="py-3 px-4 text-xs">
+            <span class="font-bold text-slate-800 block">${a.posisi}</span>
+            <span class="text-[11px] text-emerald-700">${a.ktaStatus}</span>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-600">
+            <span>${a.tinggiBadan} cm / ${a.beratBadan} kg</span>
+            <span class="block text-[11px] text-slate-400">${a.pengalaman}</span>
+          </td>
+          <td class="py-3 px-4 text-xs">
+            <span class="font-semibold text-slate-800 block">${a.noHp}</span>
+            <span class="text-[11px] font-semibold text-amber-700 block mt-0.5">
+              ${a.tanggalInterview ? `<i class="fa-solid fa-calendar-day mr-1"></i>${a.tanggalInterview}` : 'Belum ada jadwal interview'}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-center">
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <span class="px-2 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${a.statusLamaran || 'MENUNGGU INTERVIEW'}</span>
+              <button type="button" onclick="openInterviewModal('${a.appId}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold" title="Atur Pertemuan Interview">
+                <i class="fa-solid fa-calendar-plus"></i>
+              </button>
+              <button type="button" onclick="openDeleteAppModal('${a.appId}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold" title="Hapus Lamaran">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Inisialisasi Awal Aplikasi
+    function initApp() {
+      loadMyRegisteredIds();
+      loadMyApplicationId();
+      applySettingsToUI();
+      updateAdminBadge();
+
+      if (isGAS) {
+        google.script.run
+          .withSuccessHandler((settings) => {
+            if (settings) {
+              appSettings = Object.assign({}, appSettings, settings);
+              applySettingsToUI();
+            }
+          })
+          .getSettings();
+
+        google.script.run
+          .withSuccessHandler((apps) => {
+            jobApplications = apps || [];
+            updateBadges();
+            renderJobApplicationsView();
+          })
+          .getJobApplications();
+
+        google.script.run
+          .withSuccessHandler((data) => {
+            participants = data || [];
+            const myList = participants.filter(p => myRegisteredIds.includes(p.regId));
+            activePaymentRegId = myList[0]?.regId || '';
+            updateBadges();
+            renderParticipantsTable();
+            // Jika pendaftar masih memiliki tagihan belum lunas, langsung buka tab Pembayaran
+            if (myList.length > 0 && myList[0].statusBayar !== 'LUNAS' && !isAdminUnlocked) {
+              switchTab('pembayaran');
+            }
+          })
+          .getParticipants();
+      } else {
+        participants = [];
+        jobApplications = [];
+        activePaymentRegId = '';
+        updateBadges();
+        renderParticipantsTable();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
